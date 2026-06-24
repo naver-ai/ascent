@@ -1,0 +1,37 @@
+# --------------------------------------------------------
+# ASCENT
+# Copyright (c) 2026-present NAVER Corp.
+# Apache-2.0
+# --------------------------------------------------------
+
+# ==========================================================================================
+# Paper Section: Experimental Settings – Inference Settings
+# 
+# Model and inference hyperparameters.
+# For details, refer to the Experimental Settings (Inference Settings) section in the paper.
+# ==========================================================================================
+
+model:
+  default_path: output
+  model_name: ascent-7B
+
+inference:
+  batch_size: 16
+  gpu_memory_utilization: 0.9
+
+sampling_params:
+  max_tokens: 1024
+  presence_penalty: 1
+  frequency_penalty: 0
+  repetition_penalty: 1
+  min_p: 0
+  seed: 42
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+
+num_processes: 4
+
+output: 
+  saved_name: ascent-7B
+  output_dir: output/result

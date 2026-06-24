@@ -1,0 +1,19 @@
+{
+  "_data_files": [
+    {
+      "filename": "data-00000-of-00001.arrow"
+    }
+  ],
+  "_fingerprint": "b1f348b75ff40e80",
+  "_format_columns": [
+    "Text",
+    "diagnostic_context",
+    "gt_diagnosis",
+    "gt_rationale",
+    "step"
+  ],
+  "_format_kwargs": {},
+  "_format_type": null,
+  "_output_all_columns": false,
+  "_split": null
+}

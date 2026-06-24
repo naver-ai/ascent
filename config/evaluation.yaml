@@ -1,0 +1,40 @@
+# --------------------------------------------------------
+# ASCENT
+# Copyright (c) 2026-present NAVER Corp.
+# Apache-2.0
+# --------------------------------------------------------
+
+# =========================================================
+# Paper Section: Experimental Settings – Evaluation Metrics
+# =========================================================
+
+
+model_output_path: output/result/ascent-32B_reason.json
+model_name: ascent-32B-reason
+mode: reason
+api_key: api_key
+
+# Corresponds to Paper Appendix A-3: Evaluation Prompt Template 
+prompt: |
+  You are a diagnostic accuracy evaluator.
+  Determine whether the Suggested Impression (i.e., the suspected disease or related system), proposed as an answer to the given Question, matches the Ground-Truth Impression.  
+  Even if the Suggested Impression does not exactly match the Ground-Truth, consider it correct if it refers to the medically equivalent disease or system.
+
+  If multiple impressions are listed in the Suggested Impression, evaluate each one individually against the Ground-Truth. If the Ground-Truth contains multiple entities, consider the Suggested entity correct if it matches any of the Ground-Truth entities.
+
+  For each entity, assign one of the following values and list the results in order, separated by commas, inside \\boxed{{}}:
+  1 — Correct match  
+  2 — Overly specific compared to the Ground-Truth (e.g., Ground-Truth: respiratory disorder; Suggested: COPD)
+  3 — Overly broad compared to the Ground-Truth (e.g., Ground-Truth: Lupus nephritis; Suggested: glomerulonephritis) 
+  4 — Incorrect and does not fall into the above categories
+
+  ### Question  
+  {inference_prompt}  
+  ### Suggested Impression  
+  {model_generaged_impression}  
+  ### Ground-Truth Impression  
+  {ground_truth_diagnosis}
+
+output: 
+  saved_name: ascent-32B_reason-result
+  output_dir: output/result

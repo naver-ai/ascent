@@ -1,0 +1,46 @@
+# --------------------------------------------------------
+# ASCENT
+# Copyright (c) 2026-present NAVER Corp.
+# Apache-2.0
+# --------------------------------------------------------
+
+# ==============================================================================
+# Paper Section: Experimental Settings – Models
+# 
+# Model and training hyperparameters.
+# For details, refer to the Experimental Settings (Models) section in the paper.
+# ==============================================================================
+
+data:
+  default_path: data
+  data_path: ascent
+
+model:
+  model_name: Qwen2.5-7B-Instruct
+  saved_name: ascent-7B
+  formatting_func: ascent_formatting_func
+
+train:
+  batch_size: 16
+  gradient_accumulation: 1
+  epochs: 3
+  warmup_ratio: 0
+  bf16: True
+  seed: 42
+
+optimizer:
+  learning_rate: 1e-5
+  optimizer_name: adamw_torch
+  scheduler_name: cosine
+  weight_decay: 0.01
+
+log:
+  logging_step: 5
+  strategy: steps
+
+output:
+  output_dir: output/${model.saved_name}
+  save_total: 1
+
+wandb:
+  wandb_project: ascent
